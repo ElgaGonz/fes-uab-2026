@@ -12,6 +12,14 @@
 tensions = ["3.3", "avaria", "0"]
 # TODO: escriu el bucle i el tractament de ValueError.
 
+for tensio in tensions:
+    try: 
+        float(tensio)
+    except ValueError:
+        print("Tensió incorrecta")
+    else:
+        print(tensio)
+
 # Exercici 2 - Bàsic. Humitat amb contracte
 # Defineix validar_humitat(text) que retorni un float finit dins [0, 100].
 # Genera ValueError per a text no numèric, valors no finits o fora de rang.
@@ -21,6 +29,23 @@ tensions = ["3.3", "avaria", "0"]
 # La resta han de produir ValueError, gestionat en les demostracions.
 entrades_humitat = ["0", "100", "45.5", "-1", "101", "nan", "inf", "error"]
 # TODO: defineix la funció i mostra resultats o un missatge de rebuig.
+
+import math 
+
+def validar_humitat(text):
+    humitat=float(text)
+    if not math.isfinite(humitat):
+        raise ValueError("La humitat ha de ser finita")
+    if humitat>100 or humitat<0:
+        raise ValueError("La humitat ha d'estar en el rang [0,100]")
+    return humitat
+
+for entrada in entrades_humitat: 
+    humitat=validar_humitat(entrada)
+    print(humitat)
+
+# algo no funciona
+
 
 # Exercici 3 - Intermedi. Fitxer absent i finalització
 # Dins de TemporaryDirectory crea només una ruta a 'absent.txt' amb Path.
